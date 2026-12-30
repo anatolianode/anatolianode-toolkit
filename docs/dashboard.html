@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Independent read-only IceRoot testnet dashboard with reproducible round snapshots.">
+<title>AnatoliaNode | Round Lens</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1320;--panel:#121e2c;--border:#24394b;--muted:#9bb0c2;--text:#eef5fa;--mint:#6ce6ca;--blue:#77baff;--amber:#f4c479;--red:#ff9caa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,sans-serif}a{color:var(--blue)}header{border-bottom:1px solid var(--border);padding:18px max(24px,calc((100vw - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}header a{color:var(--text);text-decoration:none;font-weight:700}.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;background:#193f42;color:var(--mint);width:34px;height:34px;border-radius:9px;font-weight:800}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:13px;color:var(--muted)}main{max-width:1208px;margin:auto;padding:36px 24px 56px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}h1{line-height:1.07;font-size:clamp(34px,5vw,52px);letter-spacing:-.045em;margin:0 0 12px}h2{font-size:19px;margin:0 0 4px;letter-spacing:-.02em}p{margin:0;color:var(--muted)}.hero p{max-width:650px}.network{display:inline-flex;gap:7px;align-items:center;font-size:12px;color:var(--mint);margin-bottom:8px;font-weight:600}.dot{width:7px;height:7px;border-radius:100%;background:var(--mint)}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0 12px}button,input{font:inherit}button,.file-label{border:1px solid var(--border);background:#1b2938;color:var(--text);padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:600;text-decoration:none;font-size:13px}button.primary{background:var(--mint);border-color:var(--mint);color:#092b29}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,.file-label:focus-within{outline:2px solid var(--blue);outline-offset:3px}.status{min-height:23px;font-size:13px;color:var(--muted)}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.metric,.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px}.metric{padding:17px 18px}.metric .label{font-size:12px;color:var(--muted)}.metric strong{display:block;font-weight:700;font-size:28px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:4px 0 0}.metric small{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.panel{padding:22px;min-width:0}.title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}.tag{font-size:12px;background:#203546;border-radius:20px;padding:4px 9px;color:#c0d9e9;white-space:nowrap}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th{color:var(--muted);font-weight:500}td,th{padding:11px 9px;border-bottom:1px solid var(--border);vertical-align:top}td:first-child,th:first-child{padding-left:0}tbody tr:last-child td{border:0}.pass{color:var(--mint)}.review{color:var(--amber)}.skip{color:var(--muted)}.seat-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:18px 0}.seat{background:#1d3946;border:1px solid #315463;border-radius:4px;min-height:23px;display:grid;place-items:center;color:var(--text);font-size:10px;font-variant-numeric:tabular-nums}.seat.own{background:var(--mint);color:#06332d}.seat.empty{opacity:.4}.details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}.details div{border-left:2px solid var(--border);padding-left:10px}.details small{display:block;color:var(--muted)}.details b{font-variant-numeric:tabular-nums}.history{margin-top:14px}.history td:first-child{white-space:nowrap}.notice{background:#162536;border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;margin:14px 0;color:var(--muted)}.notice strong{color:var(--text)}footer{padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;margin-top:26px}.sr{position:absolute;left:-10000px}#historyEmpty{padding:18px 0}code{overflow-wrap:anywhere}@media(max-width:800px){.summary{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}header{flex-wrap:wrap}main{padding:24px 16px}.panel{padding:16px}.metric strong{font-size:24px}}@media(max-width:360px){.summary{grid-template-columns:1fr}.seat-grid{grid-template-columns:repeat(7,1fr)}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><span class="mark" aria-hidden="true">A</span>AnatoliaNode</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="guide-en.html">English guide</a><a href="guide-tr.html">Türkçe rehber</a><a href="https://github.com/anatolianode/anatolianode-toolkit">GitHub</a></nav></header>
+<main>
+<section class="hero"><div><div class="network"><span class="dot"></span> IceRoot public testnet · Chain 17668</div><h1>Round Lens</h1><p>Check network health, compare round snapshots and export evidence of possible inconsistencies. Independent, read-only research tool.</p></div></section>
+<div class="controls"><button id="live" class="primary">Fetch live snapshot</button><button id="demo">Load demo</button><label class="file-label" for="upload">Import snapshot<input class="sr" id="upload" type="file" accept=".json,application/json"></label><button id="export" disabled>Export snapshot</button><button id="clear" disabled>Clear history</button></div>
+<div id="status" class="status" role="status" aria-live="polite">No live data loaded. Fetch a snapshot or try the demo.</div>
+<div class="summary"><article class="metric"><div class="label">Block height</div><strong id="height">—</strong><small>Latest reported tip</small></article><article class="metric"><div class="label">Finalized block</div><strong id="finalized">—</strong><small id="lag">Finality lag —</small></article><article class="metric"><div class="label">Network round</div><strong id="round">—</strong><small id="sync">Sync status —</small></article><article class="metric"><div class="label">AnatoliaNode rank</div><strong id="rank">—</strong><small id="votes">Voting support —</small></article></div>
+<div class="grid">
+<section class="panel"><div class="title-row"><div><h2>Consistency checks</h2><p>Checks use the same block or round where available.</p></div><span id="count" class="tag">No result</span></div><div class="table-wrap"><table><thead><tr><th>Check</th><th>Result</th><th>Observation</th></tr></thead><tbody id="checks"><tr><td colspan="3">Load a snapshot to see results.</td></tr></tbody></table></div></section>
+<section class="panel"><div class="title-row"><div><h2>Active validator roster</h2><p>One square for each reported roster entry.</p></div><span id="seats" class="tag">—</span></div><div class="seat-grid" id="seatGrid" aria-label="Validator roster"></div><div class="details"><div><small>AnatoliaNode membership</small><b id="member">—</b></div><div><small>Unique names</small><b id="unique">—</b></div><div><small>Software release</small><b id="release">—</b></div><div><small>Peer target height</small><b id="target">—</b></div></div><p>A peer target may be below the local tip. This alone is not a defect.</p></section>
+</div>
+<section class="panel history"><div class="title-row"><div><h2>Snapshot history</h2><p>Compare up to 20 snapshots from this browser session.</p></div><span class="tag" id="historyCount">0 snapshots</span></div><div class="table-wrap"><table><thead><tr><th>Observed UTC</th><th>Source</th><th>Round</th><th>Height</th><th>Finalized</th><th>Review</th></tr></thead><tbody id="history"></tbody></table></div><p id="historyEmpty">No snapshots collected.</p></section>
+<div class="notice"><strong>Research note:</strong> “Review” means an observation needs investigation, not a verified bug. Demo and imported data are not independently verified. Live requests use the official public testnet API; browser access may fail due to endpoint or cross-origin restrictions. No keys, signing, transactions or server changes.</div>
+<footer><span>Independent community project · Testnet tokens have no monetary value.</span><a href="https://docs.iceroot.com/developers/explorer-api/">API docs</a><a href="https://github.com/iceroot-network/heartwood-core/blob/prod/docs/spec/api.md">API specification</a></footer>
+</main>
+<script>
+'use strict';
+const GENESIS='355df584875be7a1f2d5c581afc3e6cb161e70fc9ea114922336139c16a9f454', CHAIN=17668, NAME='anatolianode';
+const ENDPOINT='https://api-testnet.iceroot.com/api';
+const $=id=>document.getElementById(id);
+const num=n=>Number.isSafeInteger(n)&&n>=0;
+const fmt=n=>num(n)?n.toLocaleString('en-US'):'—';
+let records=[], active=null, busy=false;
+function requireObject(x){if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Expected a JSON object');return x}
+function normalized(d){
+  requireObject(d); const start=requireObject(d.start), end=requireObject(d.end), roster=requireObject(d.roster), validator=requireObject(d.validator);
+  for(const x of [start,end]) {requireObject(x.metadata);requireObject(x.sync_status);requireObject(x.current_block_identifier);requireObject(x.genesis_block_identifier)}
+  if(!Array.isArray(roster.validators)||roster.validators.length>500)throw Error('Invalid roster');
+  const names=roster.validators.map(v=>{requireObject(v);if(typeof v.name!=='string'||v.name.length>100)throw Error('Invalid roster name');return v.name});
+  const v=requireObject(validator.validator), r=requireObject(v.ranking);
+  if(v.name!==NAME)throw Error('Validator identity mismatch');
+  // Whitelist the public fields, never preserve arbitrary imported fields.
+  const net=x=>({chain:x.metadata.chain_id,genesis:x.genesis_block_identifier.hash,height:x.current_block_identifier.index,hash:x.current_block_identifier.hash,finalized:x.metadata.finalized_height,round:x.metadata.round,seats:x.metadata.seats,release:typeof x.metadata.release==='string'?x.metadata.release.slice(0,100):null,synced:x.sync_status.synced,target:x.sync_status.target_index,index:x.sync_status.current_index});
+  const s=net(start),e=net(end);
+  for(const x of [s,e]) {if(![x.height,x.finalized,x.round,x.seats,x.index].every(num)||x.seats>500||x.seats<1||typeof x.hash!=='string'||x.hash.length>100)throw Error('Invalid network status fields')}
+  if(!num(roster.round)||!num(r.round)||!num(r.rank)||!num(r.voters)||typeof r.seated!=='boolean')throw Error('Invalid ranking or round');
+  return {start:s,end:e,names,rosterRound:roster.round,ranking:{round:r.round,rank:r.rank,voters:r.voters,seated:r.seated}};
+}
+function checks(d,previous){
+  const result=[], add=(name,state,detail)=>result.push({name,state,detail});
+  const {start:s,end:e,names,rosterRound,ranking:r}=d;
+  const identity=[s,e].every(x=>x.chain===CHAIN&&x.genesis===GENESIS);
+  add('Testnet identity',identity?'pass':'review',identity?'Chain and genesis match':'Chain or genesis mismatch');
+  const order=[s,e].every(x=>x.finalized<=x.height&&x.index===x.height);
+  add('Block / finality order',order?'pass':'review',order?'Finalized ≤ tip; sync height matches':'Unexpected heights');
+  const uniqueness=new Set(names).size===names.length&&names.length>0;
+  add('Unique roster names',uniqueness?'pass':'review',new Set(names).size+' unique / '+names.length+' reported');
+  const coherent=identity&&s.round===e.round&&e.round===rosterRound&&r.round===rosterRound;
+  add('Round alignment',coherent?'pass':'skip',coherent?'Round '+e.round:'Round changed or identity unverified');
+  const size=names.length===e.seats&&s.seats===e.seats;
+  add('Seat count',coherent?(size?'pass':'review'):'skip',names.length+' entries / '+e.seats+' seats');
+  const membership=names.includes(NAME)===r.seated;
+  add('Validator membership',coherent?(membership?'pass':'review'):'skip',membership?'Ranking and roster agree':'Ranking and roster differ');
+  const monotonic=e.finalized>=s.finalized;
+  add('Finalized height in capture',identity?(monotonic?'pass':'review'):'skip',s.finalized+' → '+e.finalized);
+  if(previous&&identity&&previous.end.chain===CHAIN&&previous.end.genesis===GENESIS){
+    const good=e.finalized>=previous.end.finalized;
+    add('Finality vs prior snapshot',good?'pass':'review',previous.end.finalized+' → '+e.finalized+' (check capture order and endpoint)');
+  }else add('Finality vs prior snapshot','skip','Collect another comparable snapshot.');
+  // Two observations with identical tip hash should have identical roster only if captured at that same hash.
+  if(previous&&identity&&coherent&&previous.start.hash===previous.end.hash&&s.hash===e.hash&&previous.end.hash===e.hash&&previous.rosterRound===rosterRound&&previous.end.genesis===GENESIS){
+    const same=JSON.stringify([...previous.names].sort())===JSON.stringify([...names].sort());
+    add('Same-tip roster comparison',same?'pass':'review',same?'Same roster at same observed tip':'Roster differs at same observed tip');
+  }else add('Same-tip roster comparison','skip','Requires two captures at an identical tip.');
+  return result;
+}
+function snapshot(mode,raw,observed=new Date().toISOString()){
+  const decoded=normalized(raw);
+  const date=new Date(observed); if(!Number.isFinite(date.getTime()))throw Error('Invalid observation time');
+  const prev=records.find(x=>x.mode===mode&&x.observed<=date.toISOString());
+  const entry={mode,observed:date.toISOString(),data:decoded,checks:checks(decoded,prev?.data)};
+  records=[entry,...records].slice(0,20);active=entry;render();
+}
+function cell(row,value,cls){const td=document.createElement('td');td.textContent=value;if(cls)td.className=cls;row.append(td)}
+function render(){
+  const a=active, d=a?.data, e=d?.end;
+  const v=(id,t)=>$(id).textContent=t;
+  v('height',fmt(e?.height));v('finalized',fmt(e?.finalized));v('lag',e?'Finality lag: '+fmt(e.height-e.finalized)+' blocks':'Finality lag —');v('round',fmt(e?.round));v('sync',e?'Sync: '+(e.synced===true?'reported synced':e.synced===false?'not synced':'unknown'):'Sync status —');v('rank',d?'#'+fmt(d.ranking.rank):'—');v('votes',d?fmt(d.ranking.voters)+' voting accounts':'Voting support —');
+  $('checks').replaceChildren();if(a){let review=0;for(const c of a.checks){const tr=document.createElement('tr');cell(tr,c.name);cell(tr,c.state.toUpperCase(),c.state);cell(tr,c.detail);$('checks').append(tr);if(c.state==='review')review++}v('count',review?review+' to review':'No flagged checks');}else{const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=3;td.textContent='Load a snapshot to see results.';tr.append(td);$('checks').append(tr);v('count','No result')}
+  $('seatGrid').replaceChildren();if(d){d.names.forEach((name,i)=>{const div=document.createElement('div');div.className='seat'+(name===NAME?' own':'');div.title=name;div.setAttribute('aria-label',name);div.textContent=i+1;$('seatGrid').append(div)})}else{for(let i=0;i<53;i++){const div=document.createElement('div');div.className='seat empty';$('seatGrid').append(div)}}
+  v('seats',d?fmt(d.names.length)+' entries':'—');v('member',d?(d.names.includes(NAME)?'In roster':'Not in roster'):'—');v('unique',d?fmt(new Set(d.names).size):'—');v('release',e?.release||'—');v('target',fmt(e?.target));
+  $('history').replaceChildren();records.forEach(x=>{const row=document.createElement('tr');cell(row,x.observed.replace('T',' ').slice(0,19));cell(row,x.mode);cell(row,fmt(x.data.end.round));cell(row,fmt(x.data.end.height));cell(row,fmt(x.data.end.finalized));const n=x.checks.filter(c=>c.state==='review').length;cell(row,String(n),n?'review':'pass');$('history').append(row)});
+  $('historyEmpty').hidden=!!records.length;v('historyCount',records.length+' snapshot'+(records.length===1?'':'s'));$('export').disabled=!a;$('clear').disabled=!records.length;
+}
+const netBody={network_identifier:{blockchain:'iceroot',network:'testnet'}};
+async function post(path,extra={}){
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),8000);
+  try{const res=await fetch(ENDPOINT+path,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({...netBody,...extra}),signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);const raw=await res.text();if(raw.length>2_000_000)throw Error('Response too large');return JSON.parse(raw)}finally{clearTimeout(timer)}
+}
+$('live').onclick=async()=>{if(busy)return;busy=true;$('live').disabled=true;$('demo').disabled=true;$('upload').disabled=true;$('clear').disabled=true;$('status').textContent='Reading four public API snapshots…';try{const start=await post('/network/status');const roster=await post('/round/validators');const validator=await post('/validator',{validator_identifier:{name:NAME}});const end=await post('/network/status');snapshot('Live API',{start,end,roster,validator});$('status').textContent='Live API capture · '+active.observed;}catch(err){$('status').textContent='Live data unavailable. No values were invented or replaced. '+(active?'Previous snapshot retained. ':'')+'('+err.message+')';}finally{busy=false;$('live').disabled=false;$('demo').disabled=false;$('upload').disabled=false;$('clear').disabled=!records.length}};
+function demo(){
+  const n={metadata:{chain_id:CHAIN,round:3754,seats:53,finalized_height:196992,release:'v0.2.2-testnet.1'},sync_status:{current_index:197065,target_index:197057,synced:true},current_block_identifier:{index:197065,hash:'demo-block'},genesis_block_identifier:{hash:GENESIS}};
+  snapshot('Synthetic demo',{start:n,end:n,roster:{round:3754,validators:Array.from({length:53},(_,i)=>({name:'demo-validator-'+(i+1)}))},validator:{validator:{name:NAME,ranking:{round:3754,rank:87,voters:2,seated:false}}}});$('status').textContent='Synthetic demo · illustrative data, not live network status.';
+}
+$('demo').onclick=demo;
+function exportShape(a){const d=a.data,net=x=>({metadata:{chain_id:x.chain,round:x.round,seats:x.seats,release:x.release,finalized_height:x.finalized},sync_status:{current_index:x.index,target_index:x.target,synced:x.synced},current_block_identifier:{index:x.height,hash:x.hash},genesis_block_identifier:{hash:x.genesis}});
+  return {format:'anatolianode-round-lens-v1',observed:a.observed,source:a.mode,snapshot:{start:net(d.start),end:net(d.end),roster:{round:d.rosterRound,validators:d.names.map(name=>({name}))},validator:{validator:{name:NAME,ranking:d.ranking}}},checks:a.checks}}
+$('export').onclick=()=>{if(!active)return;const url=URL.createObjectURL(new Blob([JSON.stringify(exportShape(active),null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='anatolianode-round-'+active.data.end.round+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('upload').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>2_000_000)throw Error('File too large');const x=JSON.parse(await f.text());if(x.format!=='anatolianode-round-lens-v1')throw Error('Unsupported snapshot format');snapshot('Imported (unverified)',x.snapshot,x.observed);$('status').textContent='Imported snapshot · contents are not independently verified.';}catch(err){$('status').textContent='Import failed: '+err.message}finally{e.target.value=''}};
+$('clear').onclick=()=>{if(busy)return;records=[];active=null;render();$('status').textContent='History cleared. No live data loaded.'};
+render();
+</script>
+</body></html>
