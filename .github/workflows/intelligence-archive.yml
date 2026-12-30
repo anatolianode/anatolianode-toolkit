@@ -20,7 +20,9 @@ jobs:
         with:
           node-version: '22'
       - name: Offline regression tests
-        run: node --test test_intelligence.mjs test_independent.mjs
+        run: |
+          node --test test_*.mjs
+          python3 -m unittest discover -s tests -v
       - name: Capture one coherent read-only testnet snapshot
         run: node collect-intelligence.mjs anatolianode data/intelligence-history.json
       - name: Save public archive
