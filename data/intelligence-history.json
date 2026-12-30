@@ -1,0 +1,22 @@
+[
+  {
+    "format": "anatolianode-intelligence-v1",
+    "source": "live",
+    "observed": "2026-12-30T04:41:18.405Z",
+    "chain": 17668,
+    "genesis": "355df584875be7a1f2d5c581afc3e6cb161e70fc9ea114922336139c16a9f454",
+    "name": "anatolianode",
+    "height": 197337,
+    "hash": "abaaf3cb492a4caa0973c86f779518dd987f7c4577a85367a5a9633fcf1103a6",
+    "finalized": 197266,
+    "round": 3759,
+    "seats": 53,
+    "synced": true,
+    "rank": 87,
+    "voters": 2,
+    "weight": "12495690625000000000",
+    "cutoff": false,
+    "active": false,
+    "release": "v0.2.2-testnet.1"
+  }
+]
