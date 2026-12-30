@@ -43,8 +43,8 @@ function normalized(d){
   const net=x=>({chain:x.metadata.chain_id,genesis:x.genesis_block_identifier.hash,height:x.current_block_identifier.index,hash:x.current_block_identifier.hash,finalized:x.metadata.finalized_height,round:x.metadata.round,seats:x.metadata.seats,release:typeof x.metadata.release==='string'?x.metadata.release.slice(0,100):null,synced:x.sync_status.synced,target:x.sync_status.target_index,index:x.sync_status.current_index});
   const s=net(start),e=net(end);
   for(const x of [s,e]) {if(![x.height,x.finalized,x.round,x.seats,x.index].every(num)||x.seats>500||x.seats<1||typeof x.hash!=='string'||x.hash.length>100)throw Error('Invalid network status fields')}
-  if(!num(roster.round)||!num(r.round)||!num(r.rank)||!num(r.voters)||typeof r.seated!=='boolean')throw Error('Invalid ranking or round');
-  return {start:s,end:e,names,rosterRound:roster.round,ranking:{round:r.round,rank:r.rank,voters:r.voters,seated:r.seated}};
+  if(!num(roster.round)||!num(r.round)||!num(r.rank)||!num(r.voters)||typeof (r.within_cutoff??r.seated)!=='boolean')throw Error('Invalid ranking or round');
+  return {start:s,end:e,names,rosterRound:roster.round,ranking:{round:r.round,rank:r.rank,voters:r.voters,seated:r.within_cutoff??r.seated}};
 }
 function checks(d,previous){
   const result=[], add=(name,state,detail)=>result.push({name,state,detail});
@@ -59,8 +59,8 @@ function checks(d,previous){
   add('Round alignment',coherent?'pass':'skip',coherent?'Round '+e.round:'Round changed or identity unverified');
   const size=names.length===e.seats&&s.seats===e.seats;
   add('Seat count',coherent?(size?'pass':'review'):'skip',names.length+' entries / '+e.seats+' seats');
-  const membership=names.includes(NAME)===r.seated;
-  add('Validator membership',coherent?(membership?'pass':'review'):'skip',membership?'Ranking and roster agree':'Ranking and roster differ');
+  const cutoff=r.seated;
+  add('Rank cutoff flag',coherent?(cutoff===(r.rank>0&&r.rank<=e.seats)?'pass':'review'):'skip','Ranking cutoff is not current seat membership; roster determines the seat.');
   const monotonic=e.finalized>=s.finalized;
   add('Finalized height in capture',identity?(monotonic?'pass':'review'):'skip',s.finalized+' → '+e.finalized);
   if(previous&&identity&&previous.end.chain===CHAIN&&previous.end.genesis===GENESIS){
