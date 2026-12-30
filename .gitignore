@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+*.key
+*.pass
+config.json
+state.json
+token
+chat_id
+*.pem
+*.log
