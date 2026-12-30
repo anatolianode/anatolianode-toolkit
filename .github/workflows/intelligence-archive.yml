@@ -2,7 +2,8 @@ name: Network Intelligence archive
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17 0-3,5-23 * * *'
+    - cron: '17 4 * * *'
 permissions:
   contents: write
 concurrency:
@@ -19,7 +20,7 @@ jobs:
         with:
           node-version: '22'
       - name: Offline regression tests
-        run: node --test test_intelligence.mjs
+        run: node --test test_intelligence.mjs test_independent.mjs
       - name: Capture one coherent read-only testnet snapshot
         run: node collect-intelligence.mjs anatolianode data/intelligence-history.json
       - name: Save public archive
@@ -30,3 +31,6 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Archive public testnet snapshot'
           git push
+      - name: Daily public API regression (or manual run)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 4 * * *'
+        run: node run-regression.mjs
