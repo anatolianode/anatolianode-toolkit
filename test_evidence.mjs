@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {sharingSummary,auditLedger,makeFinalityEvidence,compareEvidence} from './docs/evidence-core.mjs';
+import {CHAIN,GENESIS} from './docs/intelligence-core.mjs';
+const summary=(expected='0',credited='0',shortfall='0',closed=0,ratio=1000000)=>({block_identifier:{index:197397,hash:'a'.repeat(64)},timestamp:1798606152000,intervals:[],total_count:closed,summary:{closed_intervals:closed,intervals_with_shortfall:shortfall==='0'?0:1,expected,credited,shortfall,ratio_ppm:ratio}});
+test('no intervals is no coverage, not a perfect score',()=>{const r=sharingSummary(summary());assert.equal(r.result,'NO_CLOSED_INTERVALS');assert.equal(r.coveragePpm,null)});
+test('positive closed totals reconcile exact amounts',()=>assert.equal(sharingSummary(summary('100','90','10',1,900000)).result,'SUMMARY_ARITHMETIC_ONLY'));
+test('inconsistent shortfall is review',()=>assert.equal(sharingSummary(summary('100','90','9',1,900000)).result,'REVIEW'));
+test('incorrect positive coverage ratio is review',()=>assert.equal(sharingSummary(summary('100','90','10',1,1000000)).result,'REVIEW'));
+test('closed zero expected is not percent coverage',()=>assert.equal(sharingSummary(summary('0','0','0',1)).result,'NO_EXPECTED_AMOUNT'));
+test('wrong type and impossible closed count refused',()=>{const d=summary();d.summary.closed_intervals=1;assert.throws(()=>sharingSummary(d))});
+const D=86400000;
+const tx=(who,amt,i,ts=D)=>({sender:'payout',recipient:who,amount:amt,txHash:i.toString(16).padStart(64,'0'),operationIndex:0,timestampMs:ts});
+function ledger(){return {format:'anatolianode-reward-ledger-v1',complete:true,payoutAddress:'payout',shareBps:5000,netForgerPayout:'400',startMs:D,endMs:2*D,observedThroughMs:3*D,shareDenominator:'2',voters:[{voter:'a',shareNumerator:'1'},{voter:'b',shareNumerator:'1'}],transfers:[tx('a','80',1),tx('b','120',2,2*D),tx('a','20',3,3*D),tx('c','200',4)]}}
+test('reward pool and grace window, no cross-voter credit',()=>{const r=auditLedger(ledger());assert.equal(r.pool,'200');assert.equal(r.shortfall,'20');assert.equal(r.excludedTransfers,2);assert.equal(r.coverageBps,9000)});
+test('incomplete grace period refused',()=>{const l=ledger();l.observedThroughMs--;assert.throws(()=>auditLedger(l))});
+test('duplicate payment refused',()=>{const l=ledger();l.transfers.push(l.transfers[0]);assert.throws(()=>auditLedger(l))});
+test('incomplete shares refused',()=>{const l=ledger();l.voters.pop();assert.throws(()=>auditLedger(l))});
+test('wrong payout sender excluded',()=>{const l=ledger();l.transfers[0].sender='other';assert.equal(auditLedger(l).shortfall,'100')});
+test('floor rounding remainder visible',()=>{const l=ledger();l.netForgerPayout='402';assert.equal(auditLedger(l).roundingRemainder,'1')});
+test('finality builder strips unrelated private fields and transactions',()=>{const s={metadata:{chain_id:CHAIN,finalized_height:100,round:5,seats:53,private:'strip'},genesis_block_identifier:{hash:GENESIS},current_block_identifier:{index:110,hash:'c'.repeat(64)},sync_status:{current_index:110,synced:true}};const b={block:{block_identifier:{index:100,hash:'a'.repeat(64)},transactions:['strip']}};const x=makeFinalityEvidence('a',s,b),y=makeFinalityEvidence('b',s,b);assert.equal(compareEvidence(x,y).result,'MATCH_UNVERIFIED');assert.equal(JSON.stringify(x).includes('strip'),false)});
