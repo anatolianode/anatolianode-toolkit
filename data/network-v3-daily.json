@@ -3,6 +3,818 @@
     "format": "anatolianode-network-v3",
     "chain": 17668,
     "genesis": "355df584875be7a1f2d5c581afc3e6cb161e70fc9ea114922336139c16a9f454",
+    "observed": "2026-12-31T06:37:40.561Z",
+    "height": 208868,
+    "finalized": 208793,
+    "round": 3979,
+    "seats": 53,
+    "synced": true,
+    "ranked": [
+      {
+        "name": "jackieluong",
+        "rank": 1,
+        "round": 3979,
+        "voters": 1961,
+        "weight": "4948925421505945143119",
+        "cutoff": true
+      },
+      {
+        "name": "nodeinvite",
+        "rank": 2,
+        "round": 3979,
+        "voters": 1973,
+        "weight": "4861131802550151187496",
+        "cutoff": true
+      },
+      {
+        "name": "fnoufnou",
+        "rank": 3,
+        "round": 3979,
+        "voters": 2055,
+        "weight": "4588171965547876708831",
+        "cutoff": true
+      },
+      {
+        "name": "arbaro",
+        "rank": 4,
+        "round": 3979,
+        "voters": 2001,
+        "weight": "4587138243524691894181",
+        "cutoff": true
+      },
+      {
+        "name": "frostbyte",
+        "rank": 5,
+        "round": 3979,
+        "voters": 1977,
+        "weight": "4578027630712662398758",
+        "cutoff": true
+      },
+      {
+        "name": "fusion",
+        "rank": 6,
+        "round": 3979,
+        "voters": 1965,
+        "weight": "4399374055719318132247",
+        "cutoff": true
+      },
+      {
+        "name": "thamar",
+        "rank": 7,
+        "round": 3979,
+        "voters": 1986,
+        "weight": "4188198080854467301657",
+        "cutoff": true
+      },
+      {
+        "name": "onexp",
+        "rank": 8,
+        "round": 3979,
+        "voters": 1960,
+        "weight": "3952582705551583915546",
+        "cutoff": true
+      },
+      {
+        "name": "pablo",
+        "rank": 9,
+        "round": 3979,
+        "voters": 1925,
+        "weight": "3701850278497982612442",
+        "cutoff": true
+      },
+      {
+        "name": "incentivedorg",
+        "rank": 10,
+        "round": 3979,
+        "voters": 1838,
+        "weight": "3688855757405762322464",
+        "cutoff": true
+      },
+      {
+        "name": "alfadzc",
+        "rank": 11,
+        "round": 3979,
+        "voters": 1665,
+        "weight": "3505225133909565322298",
+        "cutoff": true
+      },
+      {
+        "name": "husonode",
+        "rank": 12,
+        "round": 3979,
+        "voters": 1671,
+        "weight": "3437484034544554053259",
+        "cutoff": true
+      },
+      {
+        "name": "thomas",
+        "rank": 13,
+        "round": 3979,
+        "voters": 1919,
+        "weight": "3403034192901842225410",
+        "cutoff": true
+      },
+      {
+        "name": "hueritas",
+        "rank": 14,
+        "round": 3979,
+        "voters": 1683,
+        "weight": "3300184548156057004969",
+        "cutoff": true
+      },
+      {
+        "name": "seijaku",
+        "rank": 15,
+        "round": 3979,
+        "voters": 1907,
+        "weight": "3246441048533960036137",
+        "cutoff": true
+      },
+      {
+        "name": "theironfisk",
+        "rank": 16,
+        "round": 3979,
+        "voters": 1886,
+        "weight": "3156460167677127301762",
+        "cutoff": true
+      },
+      {
+        "name": "paulamillieep",
+        "rank": 17,
+        "round": 3979,
+        "voters": 1556,
+        "weight": "3148065428317906301211",
+        "cutoff": true
+      },
+      {
+        "name": "heronodevietnamese",
+        "rank": 18,
+        "round": 3979,
+        "voters": 857,
+        "weight": "3080904108037155637739",
+        "cutoff": true
+      },
+      {
+        "name": "neutronium",
+        "rank": 19,
+        "round": 3979,
+        "voters": 1882,
+        "weight": "2949785958373499133177",
+        "cutoff": true
+      },
+      {
+        "name": "sophieosandy",
+        "rank": 20,
+        "round": 3979,
+        "voters": 428,
+        "weight": "2856007312741935851509",
+        "cutoff": true
+      },
+      {
+        "name": "wevalidate",
+        "rank": 21,
+        "round": 3979,
+        "voters": 1399,
+        "weight": "2853214030059017481972",
+        "cutoff": true
+      },
+      {
+        "name": "zuizzi",
+        "rank": 22,
+        "round": 3979,
+        "voters": 660,
+        "weight": "2851206960406904881575",
+        "cutoff": true
+      },
+      {
+        "name": "titan",
+        "rank": 23,
+        "round": 3979,
+        "voters": 418,
+        "weight": "2830283417340591350323",
+        "cutoff": true
+      },
+      {
+        "name": "traceagent",
+        "rank": 24,
+        "round": 3979,
+        "voters": 710,
+        "weight": "2826220607645400121972",
+        "cutoff": true
+      },
+      {
+        "name": "apxat",
+        "rank": 25,
+        "round": 3979,
+        "voters": 691,
+        "weight": "2763608955413334882766",
+        "cutoff": true
+      },
+      {
+        "name": "hakaz",
+        "rank": 26,
+        "round": 3979,
+        "voters": 468,
+        "weight": "2724873590278964949381",
+        "cutoff": true
+      },
+      {
+        "name": "kimchi",
+        "rank": 27,
+        "round": 3979,
+        "voters": 1840,
+        "weight": "2713767812257188779585",
+        "cutoff": true
+      },
+      {
+        "name": "nodesync",
+        "rank": 28,
+        "round": 3979,
+        "voters": 419,
+        "weight": "2661068759502434169953",
+        "cutoff": true
+      },
+      {
+        "name": "noxforge",
+        "rank": 29,
+        "round": 3979,
+        "voters": 691,
+        "weight": "2658167664629778696156",
+        "cutoff": true
+      },
+      {
+        "name": "stakepin",
+        "rank": 30,
+        "round": 3979,
+        "voters": 656,
+        "weight": "2644914433266871519577",
+        "cutoff": true
+      },
+      {
+        "name": "wulao",
+        "rank": 31,
+        "round": 3979,
+        "voters": 380,
+        "weight": "2533540384823038175675",
+        "cutoff": true
+      },
+      {
+        "name": "kyujays",
+        "rank": 32,
+        "round": 3979,
+        "voters": 384,
+        "weight": "2517123727848395849055",
+        "cutoff": true
+      },
+      {
+        "name": "nodesafe",
+        "rank": 33,
+        "round": 3979,
+        "voters": 677,
+        "weight": "2486189519017823078954",
+        "cutoff": true
+      },
+      {
+        "name": "melonode",
+        "rank": 34,
+        "round": 3979,
+        "voters": 291,
+        "weight": "2474177760558959064447",
+        "cutoff": true
+      },
+      {
+        "name": "darkmatter",
+        "rank": 35,
+        "round": 3979,
+        "voters": 643,
+        "weight": "2335060394904212096302",
+        "cutoff": true
+      },
+      {
+        "name": "permafrost",
+        "rank": 36,
+        "round": 3979,
+        "voters": 662,
+        "weight": "2318032881343661216315",
+        "cutoff": true
+      },
+      {
+        "name": "boygau",
+        "rank": 37,
+        "round": 3979,
+        "voters": 404,
+        "weight": "2256108907353413422335",
+        "cutoff": true
+      },
+      {
+        "name": "pps",
+        "rank": 38,
+        "round": 3979,
+        "voters": 365,
+        "weight": "2162162431073032285890",
+        "cutoff": true
+      },
+      {
+        "name": "airoot",
+        "rank": 39,
+        "round": 3979,
+        "voters": 369,
+        "weight": "2031739348502704703687",
+        "cutoff": true
+      },
+      {
+        "name": "budfoxpro",
+        "rank": 40,
+        "round": 3979,
+        "voters": 233,
+        "weight": "1882809861169363074660",
+        "cutoff": true
+      },
+      {
+        "name": "didip",
+        "rank": 41,
+        "round": 3979,
+        "voters": 396,
+        "weight": "1559917220283726945217",
+        "cutoff": true
+      },
+      {
+        "name": "bruce",
+        "rank": 42,
+        "round": 3979,
+        "voters": 386,
+        "weight": "1558526406838636062048",
+        "cutoff": true
+      },
+      {
+        "name": "nodew",
+        "rank": 43,
+        "round": 3979,
+        "voters": 359,
+        "weight": "1527183219649306640737",
+        "cutoff": true
+      },
+      {
+        "name": "vinaventures",
+        "rank": 44,
+        "round": 3979,
+        "voters": 402,
+        "weight": "1493442883987283607215",
+        "cutoff": true
+      },
+      {
+        "name": "sirenamc",
+        "rank": 45,
+        "round": 3979,
+        "voters": 390,
+        "weight": "1333218007108140263865",
+        "cutoff": true
+      },
+      {
+        "name": "giangnam",
+        "rank": 46,
+        "round": 3979,
+        "voters": 355,
+        "weight": "1241880108429046963631",
+        "cutoff": true
+      },
+      {
+        "name": "berbagi",
+        "rank": 47,
+        "round": 3979,
+        "voters": 213,
+        "weight": "1053187606170003195662",
+        "cutoff": true
+      },
+      {
+        "name": "wanglao",
+        "rank": 48,
+        "round": 3979,
+        "voters": 296,
+        "weight": "1001883348332231867990",
+        "cutoff": true
+      },
+      {
+        "name": "freeking",
+        "rank": 49,
+        "round": 3979,
+        "voters": 313,
+        "weight": "981392856928166363746",
+        "cutoff": true
+      },
+      {
+        "name": "lehuyen",
+        "rank": 50,
+        "round": 3979,
+        "voters": 328,
+        "weight": "972878320462490179283",
+        "cutoff": true
+      },
+      {
+        "name": "beaconnode",
+        "rank": 51,
+        "round": 3979,
+        "voters": 196,
+        "weight": "913296054114903398052",
+        "cutoff": true
+      },
+      {
+        "name": "zorolost",
+        "rank": 52,
+        "round": 3979,
+        "voters": 143,
+        "weight": "894950709278934538321",
+        "cutoff": true
+      },
+      {
+        "name": "nguyenminhhoang",
+        "rank": 53,
+        "round": 3979,
+        "voters": 142,
+        "weight": "859956980691558345485",
+        "cutoff": true
+      },
+      {
+        "name": "dandan",
+        "rank": 54,
+        "round": 3979,
+        "voters": 1245,
+        "weight": "852678576800402975416",
+        "cutoff": false
+      },
+      {
+        "name": "ziomroot",
+        "rank": 55,
+        "round": 3979,
+        "voters": 354,
+        "weight": "840826942479949570304",
+        "cutoff": false
+      },
+      {
+        "name": "cipherhollow",
+        "rank": 56,
+        "round": 3979,
+        "voters": 169,
+        "weight": "831996425533395040781",
+        "cutoff": false
+      },
+      {
+        "name": "chithanh",
+        "rank": 57,
+        "round": 3979,
+        "voters": 112,
+        "weight": "630984365041080557200",
+        "cutoff": false
+      },
+      {
+        "name": "ninhle",
+        "rank": 58,
+        "round": 3979,
+        "voters": 94,
+        "weight": "574252061510048013447",
+        "cutoff": false
+      },
+      {
+        "name": "kunzintv",
+        "rank": 59,
+        "round": 3979,
+        "voters": 82,
+        "weight": "543464462777572266932",
+        "cutoff": false
+      },
+      {
+        "name": "kayjuno",
+        "rank": 60,
+        "round": 3979,
+        "voters": 84,
+        "weight": "535624900899262871971",
+        "cutoff": false
+      },
+      {
+        "name": "lucyq",
+        "rank": 61,
+        "round": 3979,
+        "voters": 51,
+        "weight": "515120920954590536272",
+        "cutoff": false
+      },
+      {
+        "name": "carpathian",
+        "rank": 62,
+        "round": 3979,
+        "voters": 38,
+        "weight": "506196626129819763202",
+        "cutoff": false
+      },
+      {
+        "name": "horesa",
+        "rank": 63,
+        "round": 3979,
+        "voters": 63,
+        "weight": "480399430109411886857",
+        "cutoff": false
+      },
+      {
+        "name": "sihenet",
+        "rank": 64,
+        "round": 3979,
+        "voters": 66,
+        "weight": "445414649393853256450",
+        "cutoff": false
+      },
+      {
+        "name": "iceroow",
+        "rank": 65,
+        "round": 3979,
+        "voters": 65,
+        "weight": "436243560425976422590",
+        "cutoff": false
+      },
+      {
+        "name": "stalkerindie",
+        "rank": 66,
+        "round": 3979,
+        "voters": 64,
+        "weight": "428651129214725868117",
+        "cutoff": false
+      },
+      {
+        "name": "bat",
+        "rank": 67,
+        "round": 3979,
+        "voters": 33,
+        "weight": "407998131152691239272",
+        "cutoff": false
+      },
+      {
+        "name": "anatolianode",
+        "rank": 68,
+        "round": 3979,
+        "voters": 39,
+        "weight": "403983650068546202540",
+        "cutoff": false
+      },
+      {
+        "name": "gadifly",
+        "rank": 69,
+        "round": 3979,
+        "voters": 44,
+        "weight": "390322361036958658890",
+        "cutoff": false
+      },
+      {
+        "name": "harbor",
+        "rank": 70,
+        "round": 3979,
+        "voters": 41,
+        "weight": "386167827530693485597",
+        "cutoff": false
+      },
+      {
+        "name": "coconode",
+        "rank": 71,
+        "round": 3979,
+        "voters": 32,
+        "weight": "385469597416939066502",
+        "cutoff": false
+      },
+      {
+        "name": "stonebridge",
+        "rank": 72,
+        "round": 3979,
+        "voters": 66,
+        "weight": "385312418525347374148",
+        "cutoff": false
+      },
+      {
+        "name": "cheesecake",
+        "rank": 73,
+        "round": 3979,
+        "voters": 32,
+        "weight": "384651283634202901036",
+        "cutoff": false
+      },
+      {
+        "name": "xiaolu",
+        "rank": 74,
+        "round": 3979,
+        "voters": 41,
+        "weight": "377983711007447198547",
+        "cutoff": false
+      },
+      {
+        "name": "bbbbb",
+        "rank": 75,
+        "round": 3979,
+        "voters": 35,
+        "weight": "373759472084331084342",
+        "cutoff": false
+      },
+      {
+        "name": "anchornode",
+        "rank": 76,
+        "round": 3979,
+        "voters": 58,
+        "weight": "298835808092011178028",
+        "cutoff": false
+      },
+      {
+        "name": "onenov",
+        "rank": 77,
+        "round": 3979,
+        "voters": 302,
+        "weight": "285055814116281838866",
+        "cutoff": false
+      },
+      {
+        "name": "rayan",
+        "rank": 78,
+        "round": 3979,
+        "voters": 63,
+        "weight": "278053705973199324147",
+        "cutoff": false
+      },
+      {
+        "name": "aafrostguard",
+        "rank": 79,
+        "round": 3979,
+        "voters": 71,
+        "weight": "206663977138913435708",
+        "cutoff": false
+      },
+      {
+        "name": "tenjirou",
+        "rank": 80,
+        "round": 3979,
+        "voters": 73,
+        "weight": "206365685918581904451",
+        "cutoff": false
+      },
+      {
+        "name": "danxds",
+        "rank": 81,
+        "round": 3979,
+        "voters": 975,
+        "weight": "191285493772575086847",
+        "cutoff": false
+      },
+      {
+        "name": "siheaz",
+        "rank": 82,
+        "round": 3979,
+        "voters": 966,
+        "weight": "168421075536648874403",
+        "cutoff": false
+      },
+      {
+        "name": "dalabengba",
+        "rank": 83,
+        "round": 3979,
+        "voters": 65,
+        "weight": "166017664071020593478",
+        "cutoff": false
+      },
+      {
+        "name": "sihexiaozi",
+        "rank": 84,
+        "round": 3979,
+        "voters": 60,
+        "weight": "160935051524964788787",
+        "cutoff": false
+      },
+      {
+        "name": "jiediannode",
+        "rank": 85,
+        "round": 3979,
+        "voters": 58,
+        "weight": "159398149607969590439",
+        "cutoff": false
+      },
+      {
+        "name": "slcfaz",
+        "rank": 86,
+        "round": 3979,
+        "voters": 66,
+        "weight": "156424366356089979700",
+        "cutoff": false
+      },
+      {
+        "name": "bitbigcat",
+        "rank": 87,
+        "round": 3979,
+        "voters": 50,
+        "weight": "156294499806104541580",
+        "cutoff": false
+      },
+      {
+        "name": "siheza",
+        "rank": 88,
+        "round": 3979,
+        "voters": 54,
+        "weight": "155644818816441413863",
+        "cutoff": false
+      },
+      {
+        "name": "crewcutspace",
+        "rank": 89,
+        "round": 3979,
+        "voters": 44,
+        "weight": "144321692641036412518",
+        "cutoff": false
+      },
+      {
+        "name": "jwnode",
+        "rank": 90,
+        "round": 3979,
+        "voters": 49,
+        "weight": "141108286549028249108",
+        "cutoff": false
+      },
+      {
+        "name": "frolody",
+        "rank": 91,
+        "round": 3979,
+        "voters": 41,
+        "weight": "139047872226245386004",
+        "cutoff": false
+      },
+      {
+        "name": "siheent",
+        "rank": 92,
+        "round": 3979,
+        "voters": 951,
+        "weight": "137900736633034074365",
+        "cutoff": false
+      },
+      {
+        "name": "snowbear",
+        "rank": 93,
+        "round": 3979,
+        "voters": 41,
+        "weight": "122938800331718527133",
+        "cutoff": false
+      }
+    ],
+    "active": [
+      "jackieluong",
+      "nodeinvite",
+      "fnoufnou",
+      "arbaro",
+      "frostbyte",
+      "fusion",
+      "thamar",
+      "onexp",
+      "pablo",
+      "incentivedorg",
+      "alfadzc",
+      "husonode",
+      "thomas",
+      "hueritas",
+      "seijaku",
+      "theironfisk",
+      "paulamillieep",
+      "heronodevietnamese",
+      "neutronium",
+      "sophieosandy",
+      "wevalidate",
+      "zuizzi",
+      "titan",
+      "traceagent",
+      "apxat",
+      "hakaz",
+      "kimchi",
+      "nodesync",
+      "noxforge",
+      "stakepin",
+      "wulao",
+      "kyujays",
+      "nodesafe",
+      "melonode",
+      "darkmatter",
+      "permafrost",
+      "boygau",
+      "pps",
+      "airoot",
+      "budfoxpro",
+      "didip",
+      "bruce",
+      "nodew",
+      "vinaventures",
+      "sirenamc",
+      "giangnam",
+      "berbagi",
+      "wanglao",
+      "freeking",
+      "lehuyen",
+      "beaconnode",
+      "zorolost",
+      "nguyenminhhoang"
+    ]
+  },
+  {
+    "format": "anatolianode-network-v3",
+    "chain": 17668,
+    "genesis": "355df584875be7a1f2d5c581afc3e6cb161e70fc9ea114922336139c16a9f454",
     "observed": "2026-12-30T13:24:11.043Z",
     "height": 201220,
     "finalized": 201143,
