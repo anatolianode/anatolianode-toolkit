@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Compare IceRoot testnet finality evidence locally."><title>Consensus Monitor | AnatoliaNode</title><link rel="stylesheet" href="network-v3.css"></head>
+<body><header><a href="index.html" class="brand">AnatoliaNode</a><nav><a href="network-v3.html">Network Observatory</a><a href="intelligence.html">Intelligence V2</a></nav></header>
+<main><section class="hero"><h1>Consensus Monitor</h1><p>Compare finalized block checkpoints from multiple declared operators. IceRoot testnet · v0.1.0. Evidence is processed in this browser; no upload or live API calls.</p>
+<label for="files">Select evidence JSON files (up to 100 files, 500 records, 5 MiB total)</label><input id="files" type="file" accept=".json,application/json" multiple style="width:100%">
+<div class="actions"><button class="primary" id="audit">Analyze selected files</button><button id="sample">Load synthetic example</button><button id="reset">Clear all</button><button id="export" disabled>Export report JSON</button></div>
+<p id="status" role="status" aria-live="polite">No evidence loaded.</p></section>
+<section id="results" hidden><div class="section-head"><h2>Audit result</h2><span class="tag" id="result"></span></div><div class="metrics" id="counts"></div>
+<p class="small">Different labels do not establish operator identity, independence, or authenticity. Matching checkpoints are unverified; differences are review candidates, not proven consensus faults.</p>
+<h3>Finalized checkpoints</h3><div class="table-wrap" tabindex="0"><table><thead><tr><th>Height</th><th>Declared operators</th><th>Result</th><th>Hashes and declared labels</th></tr></thead><tbody id="checkpoints"></tbody></table></div>
+<h3 style="margin-top:20px">Timeline and input findings</h3><div id="findings" class="flags"></div></section>
+<section><h2>How to collect evidence</h2><p>Use the existing <code>make-finality-evidence.mjs</code> script with an operator label, public network status JSON and same-height block JSON. Ask operators to independently collect the same finalized height. Do not include endpoint addresses, credentials, private logs or keys. Files may contain one evidence object or an array of objects.</p><p>Türkçe: Aynı kesinleşmiş blok yüksekliğine ait kanıtları farklı operatörlerden toplayın. Eşleşme doğrulanmış bağımsızlık, farklılık ise kesin ağ hatası anlamına gelmez.</p></section>
+<footer>Independent experimental testnet tool. Not official IceRoot software or a security audit.</footer></main>
+<script type="module" src="consensus-audit-ui.mjs"></script></body></html>

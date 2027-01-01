@@ -43,3 +43,13 @@ Run `node --test test_intelligence.mjs test_independent.mjs` to test the analysi
 - Source: IceRoot whitepaper reward-sharing section and Indexer API documentation linked above.
 
 Türkçe: Kanıt karşılaştırma ve normalize ödül defteri yeniden hesaplama artık web arayüzünden yapılabilir. Bu araçlar veriyi yerel olarak işler. Gerçek operatör bağımsızlığı ve verinin kaynağı kanıtlanmadan sonuçları doğrulanmış hata veya ödeme olarak sunmayın. Kapalı ödeme dönemi yoksa başarı yüzdesi hesaplanmaz.
+
+## Consensus Monitor — batch finality evidence v0.1.0
+
+Open `docs/consensus-audit.html` from GitHub Pages (or a local static server) or run `node consensus-audit.mjs evidence-a.json evidence-b.json` with existing `anatolianode-finality-evidence-v1` objects or arrays. Generate an example with `node consensus-audit.mjs --sample`; the example deliberately contains a conflict and exits 2. Public operator labels must use letters, digits, hyphens or underscores (maximum 64 characters). UTC timestamps are required. Limit: 100 files, 500 records, 1 MiB per file, 5 MiB total.
+
+The batch audit groups only synced, valid, same-network checkpoints by height. It deduplicates normalized observations, distinguishes single-source from matching and conflicting checkpoints, detects declared-operator finalized-height regressions and ambiguous timestamps, and exports a minimized JSON review report. Unsynced and invalid inputs are counted explicitly, not silently treated as agreement. Browser imports and the CLI do not contact any network. The browser requires static assets to be served initially. No keys, private endpoints or validator services are involved.
+
+CLI exit codes: 0 = MATCH_UNVERIFIED (all included checkpoints have matching declared sources); 2 = a review/coverage/no-comparison result; 1 = invalid invocation or file parsing failure. Results require independent operator verification. Neither a match nor a conflict establishes consensus safety or failure. Synthetic sample data is not live network evidence. Collect real evidence independently before drawing conclusions.
+
+Türkçe: Çok sayıda operatör kanıtını aynı kesinleşmiş blok yüksekliğinde yeniden karşılaştırır. Tek kaynak, eksik veri, senkron olmayan kayıtlar ve geriye giden kesinleşme yüksekliği ayrı gösterilir. Operatör kimlikleri ve bağımsızlık doğrulanmaz; hiçbir sonuç kesin konsensüs hatası olarak sunulmaz.
