@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {auditEvidence,parseEvidenceTexts,sampleEvidence,MAX_RECORDS,MAX_FILE_BYTES} from './docs/consensus-audit.mjs';
+const sample=sampleEvidence(),first=()=>structuredClone(sample[0]),second=()=>structuredClone(sample[1]);
+const modify=(r,fn)=>{fn(r);return r};
+test('synthetic sample: match, conflict and single source at distinct heights',()=>{
+ const r=auditEvidence(sample);assert.equal(r.result,'REVIEW');assert.deepEqual(r.checkpoints.map(x=>x.result),['MATCH_UNVERIFIED','REVIEW','SINGLE_SOURCE_UNVERIFIED']);assert.equal(r.counts.matching,1);assert.equal(r.counts.conflicting,1);assert.equal(r.counts.single,1);
+});
+test('same-height different labels match only unverified',()=>{const r=auditEvidence([first(),second()]);assert.equal(r.result,'MATCH_UNVERIFIED');assert.equal(r.counts.declaredOperators,2)});
+test('same label is not independent, case insensitive',()=>{const b=modify(second(),x=>x.operator='EXAMPLE-ALPHA');assert.equal(auditEvidence([first(),b]).result,'NO_COMPARABLE_CHECKPOINTS')});
+test('duplicates do not inflate checkpoints or operators',()=>{const a=first();const r=auditEvidence([a,a,second()]);assert.equal(r.counts.duplicates,1);assert.equal(r.checkpoints[0].observations,2)});
+test('same-operator conflicting hashes are flagged even without second operator',()=>{const b=modify(second(),x=>{x.operator=first().operator;x.block.block.block_identifier.hash='b'.repeat(64)});const r=auditEvidence([first(),b]);assert.equal(r.result,'REVIEW');assert.deepEqual(r.checkpoints[0].conflictingOperators,['example-alpha'])});
+test('different heights never compared',()=>{assert.equal(auditEvidence([sample[0],sample[3]]).result,'NO_COMPARABLE_CHECKPOINTS')});
+test('one matched and one single-source checkpoint means incomplete coverage',()=>{assert.equal(auditEvidence([sample[0],sample[1],sample[4]]).result,'INCOMPLETE_COVERAGE')});
+test('unsynced records excluded not counted as agreement',()=>{const b=modify(second(),x=>x.status.sync_status.synced=false);const r=auditEvidence([first(),b]);assert.equal(r.result,'NO_COMPARABLE_CHECKPOINTS');assert.equal(r.counts.unsynced,1);assert.equal(r.counts.declaredOperators,1)});
+test('missing sync flag is rejected',()=>{const b=modify(second(),x=>delete x.status.sync_status.synced);assert.equal(auditEvidence([first(),b]).counts.rejected,1)});
+test('cross-chain and wrong genesis rejected',()=>{const b=modify(second(),x=>x.status.metadata.chain_id=1),c=modify(second(),x=>x.status.genesis_block_identifier.hash='0'.repeat(64));assert.equal(auditEvidence([first(),b,c]).counts.rejected,2)});
+test('unfinalized checkpoint and inconsistent tip hash rejected',()=>{const a=modify(first(),x=>x.block.block.block_identifier.index=101),b=modify(second(),x=>{x.status.current_block_identifier.index=100;x.status.sync_status.current_index=100});assert.equal(auditEvidence([a,b]).counts.rejected,2)});
+test('invalid timestamp calendar and non-UTC rejected',()=>{const a=modify(first(),x=>x.observed='2026-02-30T10:00:00Z'),b=modify(second(),x=>x.observed='2026-12-30T10:00:00+00:00');assert.equal(auditEvidence([a,b]).counts.rejected,2)});
+test('same timestamp with or without milliseconds deduplicates',()=>{const a=first(),b=modify(first(),x=>x.observed='2026-12-30T10:00:00.000Z');assert.equal(auditEvidence([a,b]).counts.duplicates,1)});
+test('invalid operator labels rejected and not exported',()=>{const bad=modify(first(),x=>x.operator='<script>SECRET</script>');const r=auditEvidence([bad]);assert.equal(r.counts.rejected,1);assert.ok(!JSON.stringify(r).includes('SECRET'))});
+test('chronological finality regression independent of input order',()=>{const later=modify(first(),x=>{x.observed='2026-12-30T11:00:00Z';x.status.metadata.finalized_height=99;x.block.block.block_identifier.index=99});const r=auditEvidence([later,first()]);assert.equal(r.result,'REVIEW');assert.equal(r.regressions[0].previousHigh,100);assert.equal(r.regressions[0].reported,99)});
+test('same-time observations with different finality are ambiguous',()=>{const b=modify(first(),x=>x.status.metadata.finalized_height=101);const r=auditEvidence([first(),b]);assert.equal(r.regressions[0].code,'AMBIGUOUS_TIMESTAMP')});
+test('unrelated status data and transaction contents not exported',()=>{const a=modify(first(),x=>{x.status.private='SECRET';x.block.block.transactions=['SECRET']});assert.ok(!JSON.stringify(auditEvidence([a])).includes('SECRET'))});
+test('bad records counted and valid matches do not imply full coverage',()=>{assert.equal(auditEvidence([first(),second(),null]).result,'INCOMPLETE_COVERAGE')});
+test('no valid data cannot yield match',()=>{assert.equal(auditEvidence([null]).result,'NO_COMPARABLE_CHECKPOINTS')});
+test('parse single and array files, reject invalid JSON and oversize batches',()=>{assert.equal(parseEvidenceTexts([JSON.stringify(first()),JSON.stringify([second()])]).length,2);assert.throws(()=>parseEvidenceTexts(['{']));assert.throws(()=>parseEvidenceTexts(['[]']));assert.throws(()=>parseEvidenceTexts([' '.repeat(MAX_FILE_BYTES+1)]));assert.throws(()=>parseEvidenceTexts([JSON.stringify(Array(MAX_RECORDS+1).fill(null))]));assert.throws(()=>auditEvidence([]))});
