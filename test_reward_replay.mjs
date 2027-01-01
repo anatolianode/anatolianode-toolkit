@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {auditRewardReplay,rewardSample,parseReplay,DAY,MAX_BYTES} from './docs/reward-replay.mjs';
+const fresh=()=>rewardSample(),modify=fn=>{const x=fresh();fn(x);return x};
+const one=()=>modify(x=>{x.intervals=x.intervals.slice(0,1);x.transfers=[]});
+const tx=(sample,i,ts,recipient,amount,sender='example-payout')=>({...sample.transfers[0],txHash:i.toString(16).padStart(64,'b'),timestampMs:ts,recipient,amount,sender});
+test('synthetic two intervals: one transfer split oldest first without duplicate credit',()=>{
+ const r=auditRewardReplay(fresh());assert.deepEqual([r.totalExpected,r.totalCredited,r.totalShortfall,r.unallocatedTransfers],['200','180','20','10']);
+ assert.deepEqual(r.transfers[0].allocations,[{interval:1,credit:'40'},{interval:2,credit:'40'}]);
+ assert.deepEqual(r.intervals.map(i=>i.credited),['90','90']);assert.equal(r.coverageBps,9000);
+});
+test('time average of relative weights differs from ratio of total raw weights',()=>{
+ const x=one();x.intervals[0].snapshots=[{height:101,timestampMs:2,weights:[{voter:'a',weight:'1'},{voter:'b',weight:'1'}]},{height:102,timestampMs:3,weights:[{voter:'a',weight:'1'},{voter:'b',weight:'9'}]}];
+ const r=auditRewardReplay(x);assert.deepEqual(r.intervals[0].voters.map(v=>v.expected),['30','70']);
+});
+test('floor after rational average, including recurring fractions',()=>{
+ const x=one();x.intervals[0].forgerBlocks[0].payout='2';x.intervals[0].shareBps=10000;
+ x.intervals[0].snapshots=[{height:101,timestampMs:2,weights:[{voter:'a',weight:'1'},{voter:'b',weight:'2'}]},{height:102,timestampMs:3,weights:[{voter:'a',weight:'2'},{voter:'b',weight:'1'}]}];
+ assert.deepEqual(auditRewardReplay(x).intervals[0].voters.map(v=>v.expected),['1','1']);
+});
+test('zero-weight round remains in averaging denominator',()=>{const x=one();x.intervals[0].snapshots.push({height:102,timestampMs:3,weights:[]});const r=auditRewardReplay(x).intervals[0];assert.equal(r.zeroWeightRounds,1);assert.equal(r.expected,'50');assert.equal(r.unallocatedPool,'50')});
+test('zero expected does not yield perfect coverage',()=>{const x=one();x.intervals[0].shareBps=0;const r=auditRewardReplay(x);assert.equal(r.coverageBps,null);assert.equal(r.intervals[0].result,'NO_EXPECTED_AMOUNT')});
+test('no round snapshots is nonmeasurable not a confirmed zero payout',()=>{const x=one();x.intervals[0].snapshots=[];assert.equal(auditRewardReplay(x).intervals[0].result,'NO_ROUND_SNAPSHOTS')});
+test('exact amounts exceed JS safe integer without floating point',()=>{const x=one();x.intervals[0].forgerBlocks[0].payout='100000000000000000001';x.intervals[0].shareBps=10000;assert.equal(auditRewardReplay(x).intervals[0].voters[0].expected,'40000000000000000000')});
+test('rounding remainder remains visible',()=>{const x=one();x.intervals[0].forgerBlocks[0].payout='3';x.intervals[0].shareBps=10000;assert.equal(auditRewardReplay(x).intervals[0].unallocatedPool,'1')});
+test('transfer before start, at grace end, wrong payer, or nonvoter not credited',()=>{const x=fresh();x.intervals[0].startMs=0;x.transfers=[tx(x,1,0,'outsider','20'),tx(x,2,DAY,'example-a','50','wrong-payer'),tx(x,3,3*DAY,'example-a','70')];const r=auditRewardReplay(x);assert.equal(r.totalCredited,'0');assert.equal(r.unallocatedTransfers,'140')});
+test('at old grace deadline credit only newer interval',()=>{const x=fresh();x.transfers=[tx(x,1,2*DAY,'example-a','60')];const r=auditRewardReplay(x);assert.deepEqual(r.transfers[0].allocations,[{interval:2,credit:'50'}]);assert.equal(r.unallocatedTransfers,'10')});
+test('payer changes: does not take transfers for the previous payer',()=>{const x=fresh();x.intervals[1].payoutAddress='new-payer';x.transfers=[tx(x,1,DAY+1,'example-a','80')];const r=auditRewardReplay(x);assert.deepEqual(r.transfers[0].allocations,[{interval:1,credit:'40'}]);assert.equal(r.unallocatedTransfers,'40')});
+test('overpayment cannot cover another voter',()=>{const x=fresh();x.transfers=[tx(x,1,DAY+1,'example-a','1000')];const r=auditRewardReplay(x);assert.equal(r.totalCredited,'90');assert.equal(r.totalShortfall,'110');assert.equal(r.unallocatedTransfers,'910')});
+test('transfer ordering is deterministic and not caller order',()=>{const x=fresh();const a=auditRewardReplay(x);x.transfers.reverse();assert.deepEqual(auditRewardReplay(x),a)});
+test('duplicate operation rejected',()=>{assert.throws(()=>auditRewardReplay(modify(x=>x.transfers.push({...x.transfers[0]}))),/Duplicate/)});
+test('different output indices in same transaction are distinct',()=>{const x=fresh();x.transfers=[x.transfers[0],{...x.transfers[0],operationIndex:1}];assert.equal(auditRewardReplay(x).transfers.length,2)});
+test('wrong chain, genesis, incomplete history and unknown prior intervals rejected',()=>{for(const fn of [x=>x.chain=1,x=>x.genesis='bad',x=>x.complete=false,x=>x.noEarlierEligibleIntervals=false])assert.throws(()=>auditRewardReplay(modify(fn)))});
+test('incomplete grace coverage, gap or reversed intervals rejected',()=>{for(const fn of [x=>x.observedThroughMs=3*DAY-1,x=>x.intervals[1].startMs+=1,x=>x.intervals.reverse()])assert.throws(()=>auditRewardReplay(modify(fn)))});
+test('invalid transfer currency, status, kind or timestamp rejected',()=>{for(const fn of [x=>x.transfers[0].currency.symbol='BTC',x=>x.transfers[0].currency.decimals=6,x=>x.transfers[0].status='FAILURE',x=>x.transfers[0].kind='REWARD',x=>x.transfers[0].timestampMs=4*DAY])assert.throws(()=>auditRewardReplay(modify(fn)))});
+test('malformed forger producer, duplicate hash, outside interval or zero height rejected',()=>{for(const fn of [x=>x.intervals[0].forgerBlocks[0].producer='other',x=>x.intervals[1].forgerBlocks[0].hash=x.intervals[0].forgerBlocks[0].hash,x=>x.intervals[0].forgerBlocks[0].timestampMs=DAY,x=>x.intervals[0].forgerBlocks[0].height=0])assert.throws(()=>auditRewardReplay(modify(fn)))});
+test('snapshot duplicate voter, repeated height, outside interval and invalid weight rejected',()=>{for(const fn of [x=>x.intervals[0].snapshots[0].weights.push(x.intervals[0].snapshots[0].weights[0]),x=>x.intervals[0].snapshots.push(x.intervals[0].snapshots[0]),x=>x.intervals[0].snapshots[0].timestampMs=DAY,x=>x.intervals[0].snapshots[0].weights[0].weight='-1'])assert.throws(()=>auditRewardReplay(modify(fn)))});
+test('unrelated private fields never exported',()=>{const x=modify(x=>{x.private='SECRET';x.transfers[0].secret='SECRET';x.intervals[0].secret='SECRET'});assert.ok(!JSON.stringify(auditRewardReplay(x)).includes('SECRET'))});
+test('reject impossible JavaScript timestamps and oversized files',()=>{assert.throws(()=>auditRewardReplay(modify(x=>x.observedThroughMs=Number.MAX_SAFE_INTEGER)));assert.throws(()=>parseReplay('{'));assert.throws(()=>parseReplay(' '.repeat(MAX_BYTES+1)));assert.equal(parseReplay(JSON.stringify(fresh())).chain,17668)});
+test('seven-day interval is supported, closed through seven extra days',()=>{const x=one();x.intervals[0].endMs=7*DAY;x.observedThroughMs=14*DAY;assert.equal(auditRewardReplay(x).intervals[0].deadlineMs,14*DAY)});
+test('receipt conservation for a batch with arbitrary amounts',()=>{const x=fresh();x.transfers=Array.from({length:50},(_,i)=>tx(x,i+1,DAY+i,'example-'+(i%2?'a':'b'),String(i+1)));const r=auditRewardReplay(x);assert.equal(BigInt(r.totalCredited)+BigInt(r.unallocatedTransfers),BigInt(r.totalTransferCredits));assert.equal(BigInt(r.totalExpected),BigInt(r.totalCredited)+BigInt(r.totalShortfall));for(const t of r.transfers)assert.equal(t.allocations.reduce((n,a)=>n+BigInt(a.credit),BigInt(t.unallocated)),BigInt(t.amount))});
+test('one unmeasurable interval prevents an all-interval perfect score',()=>{const x=fresh();x.intervals[1].snapshots=[];x.transfers=[tx(x,1,100,'example-a','40'),tx(x,2,101,'example-b','60')];const r=auditRewardReplay(x);assert.equal(r.intervals[0].coverageBps,10000);assert.equal(r.coverageBps,null)});

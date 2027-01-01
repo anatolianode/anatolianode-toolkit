@@ -1,0 +1,43 @@
+name: Reward Auditor regression and browser tests
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/reward-replay*'
+      - 'docs/intelligence-core.mjs'
+      - 'docs/network-v3.css'
+      - 'reward-replay.mjs'
+      - 'test_reward_replay.mjs'
+      - 'tests/browser-reward-replay.cjs'
+      - '.github/workflows/reward-replay-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline regression tests
+        run: |
+          node --test test_*.mjs docs/network-v3-test.mjs
+          python3 -m unittest discover -s tests
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Real browser tests (desktop and mobile viewport)
+        env:
+          BROWSER_ENGINE: ${{ matrix.engine }}
+        run: node tests/browser-reward-replay.cjs
