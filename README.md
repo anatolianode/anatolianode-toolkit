@@ -6,6 +6,7 @@ An independent community project for IceRoot public testnet operators. It is not
 
 - `validator_status.py`: a read-only local Heartwood API status checker that distinguishes ranking cutoff from real current-round membership and block production.
 - [Safe Upgrade Assistant v1.0.0](safe-upgrade/README.md): experimental read-only maintenance-window estimator and opt-in pinned v0.2.4 upgrade wrapper with offline tests and Turkish documentation.
+- [Validator Performance Lab v1.0.0](performance-lab/README.md): bilingual, browser-only comparisons of historical reliability at a common finalized block, version coverage and session vote changes.
 - `tests/`: offline, synthetic response tests; no wallet or network access.
 - `docs/index.html`: bilingual static AnatoliaNode website, suitable for GitHub Pages.
 - `docs/guide-tr.html`: Turkish operator checklist and documentation.
@@ -36,6 +37,6 @@ Official references:
 
 ## GitHub Pages
 
-After uploading the repository, select Settings → Pages → Deploy from a branch, select `main` and `/docs`, then save. Do not add secret keys, credentials, passphrase files, SSH keys or local machine configurations to the repository. The site links to the official validator profile for network status; it does not pretend to provide live telemetry.
+After uploading the repository, select Settings → Pages → Deploy from a branch, select `main` and `/docs`, then save. Do not add secret keys, credentials, passphrase files, SSH keys or local machine configurations to the repository. The site links to the official validator profile and offers opt-in, read-only snapshots through the public IceRoot API. The Performance Lab performs no background monitoring or local validator access.
 
 The project identity is AnatoliaNode. Current testnet work is independent and experimental. Testnet tokens have no monetary value. No validator seat, reward, future listing or return is promised.
