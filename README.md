@@ -8,6 +8,7 @@ An independent community project for IceRoot public testnet operators. It is not
 - [Validator Safe Upgrade Guide (EN/TR)](guides/safe-validator-upgrade/README.md): operator runbook, maintenance worksheet, historical case study and 10 offline rehearsal scenarios.
 - [Safe Upgrade Assistant v1.0.0](safe-upgrade/README.md): experimental read-only maintenance-window estimator and opt-in pinned v0.2.4 upgrade wrapper with offline tests and Turkish documentation.
 - [Validator Performance Lab v1.0.0](performance-lab/README.md): bilingual, browser-only comparisons of historical reliability at a common finalized block, version coverage and session vote changes.
+- [Benchmark Observer v1.0.0 (EN/TR)](benchmark-observer/README.md): passive finalized-block sampling before, during and after benchmarks, with bounded manual public API reads and JSON evidence.
 - `tests/`: offline, synthetic response tests; no wallet or network access.
 - `docs/index.html`: bilingual static AnatoliaNode website, suitable for GitHub Pages.
 - `docs/guide-tr.html`: Turkish operator checklist and documentation.
