@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare IceRoot testnet validator reliability at a common finalized block. Independent read-only research.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api-testnet.iceroot.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Validator Performance Lab | AnatoliaNode</title><link rel="stylesheet" href="performance-lab.css?v=1.0.0">
+</head>
+<body>
+<header><a class="brand" href="index.html">AnatoliaNode<span> / Research</span></a><nav><a href="network-v3.html" data-t="observatory">Network Observatory</a><button id="language" type="button" aria-label="Switch language">TR</button></nav></header>
+<main>
+<section class="hero">
+<p class="eyebrow">ICEROOT PUBLIC TESTNET / 17668</p>
+<h1 data-t="title">Validator Performance Lab</h1>
+<p class="lede" data-t="intro">Compare validators at the same finalized block, inspect version coverage and track vote changes between observations.</p>
+<div class="actions"><button class="primary" id="capture" data-t="capture">Capture live network</button><button id="demo" data-t="demo">Load synthetic example</button><button id="export" disabled data-t="export">Export evidence</button></div>
+<p class="notice" id="notice" role="status" aria-live="polite"></p>
+</section>
+<section aria-labelledby="network-title"><div class="section-heading"><h2 id="network-title" data-t="network">Network observation</h2><span class="source" id="source">—</span></div>
+<p id="observation" class="muted"></p><div id="metrics" class="metrics"></div>
+<div class="split"><div><h3 data-t="versions">Active roster software coverage</h3><p class="muted" data-t="versionnote">Attested version in this round or up to two rounds earlier. Missing or older attestations are unknown, not outdated software.</p><div id="versions"></div></div><div><h3 data-t="round">Current round</h3><div id="round-progress"></div><p class="muted" data-t="roundnote">A slot with no block yet is not automatically a missed slot. Historical rates use finalized indexer evidence.</p></div></div>
+</section>
+<section aria-labelledby="validator-title"><div class="section-heading"><h2 id="validator-title" data-t="validators">Validators</h2><span id="selection" class="muted"></span></div>
+<div class="filters"><label><span data-t="search">Search name</span><input id="search" type="search" placeholder="anatolianode" autocomplete="off"></label><label><span data-t="filter">Roster filter</span><select id="filter"><option value="all" data-t="all">All registered</option><option value="active" data-t="active">Active roster</option><option value="outside" data-t="outside">Outside roster</option></select></label><label><span data-t="sort">Sort by</span><select id="sort"><option value="rank" data-t="rank">Rank</option><option value="voters" data-t="voters">Voters</option><option value="name" data-t="name">Name</option><option value="change" data-t="delta">Vote weight change</option></select></label></div>
+<p id="delta-note" class="muted"></p><div class="table-wrap" tabindex="0" aria-label="Validator table"><table><thead><tr><th data-t="pick">Compare</th><th data-t="name">Name</th><th data-t="rank">Rank</th><th data-t="seat">Roster</th><th data-t="weight">Vote weight (tROOT)</th><th data-t="voters">Voters</th><th data-t="version">Attested version</th><th data-t="delta">Vote weight change</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="row-count" class="muted"></p>
+<div class="actions"><button id="clear" data-t="clear">Clear selection</button><button id="compare" class="primary" disabled data-t="compare">Compare selected (max 3)</button></div></section>
+<section aria-labelledby="history-title"><div class="section-heading"><h2 id="history-title" data-t="history">Finalized reliability</h2><label><span data-t="window">Window</span><select id="window"><option value="30">30 d</option><option value="90">90 d</option><option value="365">365 d</option></select></label></div>
+<p id="anchor" class="muted"></p><div id="comparison" class="comparison"></div>
+<p data-t="method" class="muted">The indexer reports produced and missed slots and time seated at the common finalized height. Percentages with insufficient history are observation-only; no official rate is inferred. 30/90/365-day windows may contain less history than their labels. No comparison is a guarantee of future performance.</p>
+</section>
+<footer><p data-t="footer">Independent, testnet-only and read-only. No wallet, signer, SSH, background polling or transaction submission. Requests go directly to IceRoot's public API on demand. Testnet tokens have no monetary value.</p><a href="https://docs.iceroot.com/developers/indexer-api/">Indexer API</a> · <a href="https://github.com/anatolianode/anatolianode-toolkit">Source & tests</a></footer>
+</main><script type="module" src="performance-lab-ui.mjs?v=1.0.0"></script></body></html>
