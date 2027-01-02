@@ -17,5 +17,7 @@ python3 -m unittest discover -s tests -v
 
 11 çevrimdışı senaryo testi başarılı; gerçek VPS/API üzerinde henüz denenmedi.
 
+Güvenli güncelleme rehberi (Türkçe): [Validator Güvenli Güncelleme Rehberi](guides/safe-validator-upgrade/README.tr.md) — bakım kayıt formu, gerçek güncelleme gözlemleri ve 10 çevrimdışı prova.
+
 Türkçe operatör rehberi: [docs/guide-tr.html](docs/guide-tr.html).
 İngilizce site: [docs/index.html](docs/index.html). GitHub Pages üzerinden /docs dizini yayınlanabilir.
